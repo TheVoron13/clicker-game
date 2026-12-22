@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" width="width=device-width, initial-scale=1" />
+    <title>Капля удачи</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">КЛИКЕР ФЕРМА</p>
+          <h1>Капля удачи</h1>
+        </div>
+        <button id="reset" class="icon-button" title="Начать заново" aria-label="Начать заново">
+          ↻
+        </button>
+      </header>
+
+      <section class="stats" aria-label="Статистика">
+        <article class="stat primary">
+          <span>Монеты</span>
+          <strong id="coins">0</strong>
+        </article>
+        <article class="stat">
+          <span>За секунду</span>
+          <strong id="per-second">0</strong>
+        </article>
+        <article class="stat">
+          <span>За клик</span>
+          <strong id="per-click">1</strong>
+        </article>
+      </section>
+
+      <section class="playground">
+        <div class="orb-wrap">
+          <div id="orb" class="orb" role="button" tabindex="0" aria-label="Получить монеты">
+            <div class="orb-shine"></div>
+            <span id="orb-value">+1</span>
+          </div>
+          <p class="hint">Нажимай на шар</p>
+        </div>
+
+        <aside class="shop">
+          <div class="shop-header">
+            <h2>Улучшения</h2>
+            <span id="shop-count">0 покупок</span>
+          </div>
+          <div id="upgrades" class="upgrades"></div>
+        </aside>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script src="game.js"></script>
+  </body>
+</html>
