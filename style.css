@@ -118,6 +118,8 @@ h1 { margin: 0; font-size: clamp(28px, 5vw, 48px); line-height: 1; }
 .orb {
   position: relative;
   z-index: 2;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
   width: clamp(210px, 25vw, 280px);
   aspect-ratio: 1;
   display: grid;

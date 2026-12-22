@@ -106,7 +106,10 @@ function addClick(event) {
   render();
 }
 
-orbEl.addEventListener("click", addClick);
+orbEl.addEventListener("pointerdown", (event) => {
+  event.preventDefault();
+  addClick(event);
+});
 orbEl.addEventListener("keydown", (event) => {
   if (event.key === "Enter" || event.key === " ") {
     event.preventDefault();
