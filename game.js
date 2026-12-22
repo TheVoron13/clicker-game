@@ -5,6 +5,7 @@ const upgrades = [
   { id: "worker", name: "Помощник", description: "+1 монета / сек", icon: "☺", accent: "#91b9a0", baseCost: 30, type: "auto", value: 1 },
   { id: "drill", name: "Золотая дрель", description: "+5 за клик", icon: "◆", accent: "#e79a79", baseCost: 250, type: "click", value: 5 },
   { id: "machine", name: "Автоматы", description: "+12 монет / сек", icon: "⚙", accent: "#9daaca", baseCost: 500, type: "auto", value: 12 },
+  { id: "yashyaldoman", name: "Яшялудоман", description: "Сбросить всё", icon: "★", accent: "#ee6d8b", baseCost: 5000, type: "reset", value: 0 },
 ];
 
 const defaultState = {
@@ -24,6 +25,8 @@ const orbEl = document.querySelector("#orb");
 const upgradesEl = document.querySelector("#upgrades");
 const countEl = document.querySelector("#shop-count");
 const toastEl = document.querySelector("#toast");
+const resetBannerEl = document.querySelector("#reset-banner");
+const closeResetBannerEl = document.querySelector("#close-reset-banner");
 let toastTimer;
 
 function load() {
@@ -86,6 +89,15 @@ function showToast(message) {
   toastTimer = setTimeout(() => toastEl.classList.remove("visible"), 1200);
 }
 
+function showResetBanner() {
+  resetBannerEl.classList.add("visible");
+  closeResetBannerEl.focus();
+}
+
+closeResetBannerEl.addEventListener("click", () => {
+  resetBannerEl.classList.remove("visible");
+});
+
 function addClick(event) {
   state.coins += state.clickPower;
   orbEl.classList.add("pressed");
@@ -132,6 +144,13 @@ upgradesEl.addEventListener("click", (event) => {
   state.bought[upgrade.id] = (state.bought[upgrade.id] || 0) + 1;
   if (upgrade.type === "click") state.clickPower += upgrade.value;
   if (upgrade.type === "auto") state.perSecond += upgrade.value;
+  if (upgrade.type === "reset") {
+    state = { ...defaultState, bought: {} };
+    save();
+    render();
+    showResetBanner();
+    return;
+  }
 
   showToast(`${upgrade.name} улучшен`);
   save();

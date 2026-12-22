@@ -257,6 +257,52 @@ h1 { margin: 0; font-size: clamp(28px, 5vw, 48px); line-height: 1; }
 }
 .toast.visible { opacity: 1; transform: translate(-50%, 0); }
 
+.reset-banner {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-content: center;
+  gap: 28px;
+  text-align: center;
+  background: var(--pink);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease;
+}
+
+.reset-banner.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.reset-banner h2 {
+  margin: 0;
+  padding: 0 20px;
+  color: #fff;
+  font-size: clamp(52px, 16vw, 180px);
+  line-height: .86;
+  letter-spacing: -.05em;
+  text-shadow: 0 8px 0 rgba(160, 49, 82, .24);
+}
+
+.reset-banner button {
+  justify-self: center;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  padding: 14px 24px;
+  background: transparent;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.reset-banner button:hover {
+  background: #fff;
+  color: var(--pink);
+}
+
 @keyframes float-up {
   0% { opacity: 1; transform: translate(-50%, 0) scale(.8); }
   100% { opacity: 0; transform: translate(-50%, -70px) scale(1.15); }
